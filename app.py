@@ -66,7 +66,7 @@ if prompt:
 
     llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.2)
     vector_store = get_vector_store()
-    retriever = vector_store.as_retriever(search_kwargs={"k": 3})
+    retriever = vector_store.as_retriever(search_kwargs={"k": 6})
     
     system_prompt = (
         "You are an AI assistant representing Ayush. "

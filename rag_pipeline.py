@@ -13,7 +13,7 @@ def create_knowledge_base():
     documents = loader.load()
     
     # 2. Split into chunks
-    text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
     chunks = text_splitter.split_documents(documents)
     
     # 3. Embeddings
