@@ -12,22 +12,25 @@ def create_knowledge_base():
     loader = PyPDFLoader("docs/resume.pdf")
     documents = loader.load()
     
-    # 2. Split the document into chunks
+    # 2. Split into chunks
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
     chunks = text_splitter.split_documents(documents)
     
-    # 3. Create Embeddings using a FREE local Hugging Face model
-    # This runs entirely on your CPU - no internet connection required for this step!
+    # 3. Embeddings
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
     
-    # 4. Store them in FAISS (Local Vector Database)
+    # 4. Store in FAISS
     vector_store = FAISS.from_documents(chunks, embeddings)
     vector_store.save_local("faiss_index")
     return vector_store
 
 def get_vector_store():
-    # Load the database using the same free embeddings model
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+    
+    # FIX: If faiss_index does not exist on the server, create it automatically!
+    if not os.path.exists("faiss_index"):
+        return create_knowledge_base()
+        
     return FAISS.load_local("faiss_index", embeddings, allow_dangerous_deserialization=True)
 
 if __name__ == "__main__":
