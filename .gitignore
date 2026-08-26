@@ -1,0 +1,11 @@
+# Ignore the virtual environment folder
+env/
+
+# Ignore the API keys file! (CRITICAL)
+.env
+
+# Ignore the local vector database
+faiss_index/
+
+# Ignore Python cache files
+__pycache__/
