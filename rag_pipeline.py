@@ -9,7 +9,7 @@ load_dotenv()
 
 def create_knowledge_base():
     # 1. Load your resume
-    loader = PyPDFLoader("docs/resume.pdf")
+    loader = PyPDFLoader("docs/Ayush_Kashyap_cv.pdf")
     documents = loader.load()
     
     # 2. Split into chunks

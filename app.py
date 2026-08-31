@@ -19,7 +19,7 @@ with st.sidebar:
     st.markdown("---")
     
     # Download Resume Button
-    with open("docs/resume.pdf", "rb") as file:
+    with open("docs/Ayush_Kashyap_cv.pdf", "rb") as file:
         st.download_button(
             label="📄 Download My Resume (PDF)",
             data=file,
